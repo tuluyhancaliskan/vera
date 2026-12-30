@@ -1,0 +1,2 @@
+# vera
+yayın deposu
