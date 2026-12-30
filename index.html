@@ -79,7 +79,7 @@ async function cagir(yol,veri){let r;try{r=await fetch(API+yol,{method:'POST',he
 // arka plan: yalnız giriş formu açılınca yüklenir, olmazsa düz zemin kalır
 let sahne=null,sahneI=null;
 const betik=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.append(s)});
-function sahneAc(){if(sahneI)return;sahneI=(async()=>{try{if(navigator.connection&&navigator.connection.saveData)return;await betik('three.min.js');await betik('sahne.js?v=5b6a2b9b');const s=await window.VeraSahne($('sah'),document.querySelector('main'));if(sahneI==='kapali'){s.kapat();return}
+function sahneAc(){if(sahneI)return;sahneI=(async()=>{try{if(navigator.connection&&navigator.connection.saveData)return;await betik('three.min.js');await betik('sahne.js?v=85532723');const s=await window.VeraSahne($('sah'),document.querySelector('main'));if(sahneI==='kapali'){s.kapat();return}
  sahne=s;$('sah').classList.add('v');document.body.classList.add('cam')}catch(e){}})()}
 function sahneKapat(){sahneI='kapali';if(sahne){try{sahne.kapat()}catch(e){}sahne=null}}
 function goster(k){sahneAc();kip=k;const ku=k==='kur';$('f').hidden=false;$('ea').hidden=k!=='eposta';$('ta').hidden=!ku;$('d').hidden=ku;$('k').hidden=!ku;

@@ -153,7 +153,7 @@ async function kur(tuval,kart){
   for(let i=0;i<(MOB?80:220);i++){const a=S()*6.28,d=170+S()*150,h=6+S()*9;L.push({x:14+Math.cos(a)*d,y:h/2,z:-14+Math.sin(a)*d,r:S()*3.14,sx:9+S()*12,sy:h,sz:8+S()*9})}
   inst(new THREE.BoxGeometry(1,1,1),cm,L)}
  // ---- bitkiler
- const tx=[finLeafTex(94,28,21),finLeafTex(132,26,16),finLeafTex(96,28,27,true),finLeafTex(78,28,25)],sk=MOB?.6:1;
+ const tx=[finLeafTex(94,28,21),finLeafTex(132,26,16),finLeafTex(96,28,27,true),finLeafTex(78,28,25)],sk=MOB?.55:.75;
  const T=[[72,1,1.12,.36,3,0,0],[76,.52,1.75,.27,8,1,1],[66,1.05,.95,.34,17,0,2],[64,.95,1.2,.36,29,0,3],[26,1,.82,.5,71,0,0]];
  for(const a of H.agac){const t=T.find(q=>q[0]===a.v);if(!t)continue;const m=std({map:tx[t[6]],vertexColors:true,alphaTest:.42,roughness:.92});m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\ngl_FragColor.a=1.;')};
   const q=inst(finCrown(Math.round(t[0]*sk),t[1],t[2],t[3]/Math.sqrt(sk),t[4],t[5]),m,a.o.map(p=>({x:p[0],y:p[1],z:p[2],sx:p[3],sy:p[4],sz:p[3],r:p[5],c:new THREE.Color(p[6],p[7],p[8])})),{cast:true,recv:true});
@@ -232,8 +232,8 @@ async function kur(tuval,kart){
      c=mix(c,q,ic*uA);}}
    gl_FragColor=vec4(c,1.);}`})));
  // ---- kamera ve döngü
- let az0=-.62,W=0,Hh=0,pr=1,bitti=false,raf=0,t0=performance.now(),tk=0,sonS=0,ort=0,say=0,acik=Q.s||0;const sn=Math.min(devicePixelRatio||1,MOB?1.5:1.75);pr=sn;
- const boy=()=>{W=innerWidth;Hh=innerHeight;R.setPixelRatio(1);R.setSize(Math.round(W*pr),Math.round(Hh*pr),false);rt.setSize(Math.round(W*pr),Math.round(Hh*pr));KU.uR.value.set(Math.round(W*pr),Math.round(Hh*pr));KU.uS.value=pr};
+ let az0=-.62,W=0,Hh=0,pr=1,bitti=false,raf=0,t0=performance.now(),tk=0,sonS=0,ort=0,say=0,onc=0,acik=Q.s||0;const sn=Math.min(devicePixelRatio||1,MOB?1.5:1.75);pr=sn;
+ const boy=()=>{W=tuval.clientWidth||innerWidth;Hh=tuval.clientHeight||innerHeight;R.setPixelRatio(1);R.setSize(Math.round(W*pr),Math.round(Hh*pr),false);rt.setSize(Math.round(W*pr),Math.round(Hh*pr));KU.uR.value.set(Math.round(W*pr),Math.round(Hh*pr));KU.uS.value=pr};
  function kare(s){const dar=W<760,b=kart.getBoundingClientRect(),ust=dar?18:0,alt=dar?Math.max(b.top-6,Hh*.3):Hh,yuk=alt-ust;
   const az=az0+s*Math.PI*2/130,yk=.5-.5*Math.cos(s*Math.PI*2/90),el=.17-.05*yk;
   const tan=Math.tan(cam.fov*Math.PI/360),pay=dar?.86:.74,D0=Math.max(92/(2*tan*pay*yuk/Hh),46/(2*tan*.8*W/Hh)),D=D0*(1.12-.16*yk),hed=dar?43:41;
@@ -245,8 +245,8 @@ async function kur(tuval,kart){
   R.setRenderTarget(rt);R.render(sc,cam);R.setRenderTarget(null);R.render(ks,kc)}
  function dongu(n){if(bitti)return;raf=requestAnimationFrame(dongu);const dt=tk?n-tk:16;tk=n;if(dt<400)acik+=Math.min(dt,50)/1000;
   if(n-sonS>6e4){sonS=n;saat()}kare(Q.s!==undefined?Q.s:acik);
-  // yavaş cihazda önce çözünürlük düşer, yine yetmezse görüntü durur
-  if(dt<400){ort+=dt;if(++say===45){const o=ort/45;ort=say=0;if(o>27&&pr>.7){pr=Math.max(.7,pr*.78);boy()}else if(o>70){dur()}}}}
+  // yavaş cihazda çözünürlük düşer; işe yaramazsa geri alınır, çok yavaşsa görüntü durur
+  if(dt<400){ort+=dt;if(++say===45){const o=ort/45;ort=say=0;if(o>42&&pr>.75&&!(onc&&o>onc*.9)){onc=o;pr=Math.max(.75,pr*.75);boy()}else if(o>110)dur();else if(onc&&o>onc*.9&&pr<sn){pr=sn;boy();onc=1e-9}}}}
  const dur=()=>{cancelAnimationFrame(raf);raf=0;kur.durdu=true};
  boy();saat();sonS=performance.now();await(R.compile(sc,cam),0);
  // açılış açısı: gün doğarken ve batarken güneş kulenin sağında kalır
