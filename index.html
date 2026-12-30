@@ -61,6 +61,7 @@ async function indir(s){
 async function ac(){
  $('f').hidden=true;de('Yükleniyor…');
  try{const b=await(await cagir('ben')).json();if(!b.surum)throw{tip:'hazirlik'};
+  window.__veri=await(await cagir('veri')).json();
   const t=await new Response((await indir(b.surum)).stream().pipeThrough(new DecompressionStream('gzip'))).text();
   document.open();document.write(t);document.close()
  }catch(e){if(e&&e.kod===401){yaz(null);try{await caches.delete(KASA)}catch(_){}de('');goster('sifre')}
