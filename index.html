@@ -6,29 +6,51 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark">
-<title>Giriş</title>
+<title>Vera Kartal · Giriş</title>
 <link rel="icon" href="data:,">
 <style>
-*{box-sizing:border-box}html,body{height:100%;margin:0}
-body{background:#10161c;color:#dbe2e8;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;place-items:center;padding:24px}
-main{width:100%;max-width:320px}[hidden]{display:none!important}
-label{display:block;font-size:14px;margin:0 0 6px;color:#aab6c1}
-.a{position:relative;margin-bottom:14px}
-input{width:100%;height:48px;padding:0 14px;border:1px solid #3a4754;border-radius:8px;background:#18212a;color:#fff;font:inherit}
-input[type=password],input.s{padding-right:76px}
-input:focus-visible,button:focus-visible{outline:2px solid #d9b54a;outline-offset:2px}
-.g{position:absolute;right:6px;bottom:6px;height:36px;padding:0 10px;border:0;border-radius:6px;background:none;color:#aab6c1;font:inherit;font-size:13px;cursor:pointer}
-.b{width:100%;height:48px;border:0;border-radius:8px;background:#c0101a;color:#fff;font:inherit;font-weight:600;cursor:pointer}
-.b:hover{background:#d3202a}.b:disabled{background:#3a4754;color:#c4ced6;cursor:default}
-.d{display:block;margin:14px auto 0;padding:10px;border:0;background:none;color:#aab6c1;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-#m{min-height:24px;margin:14px 0 0;font-size:14px;text-align:center;text-wrap:pretty}#m.h{color:#ff9a94}
-#c{height:3px;border-radius:2px;background:#26313c;margin-top:12px;overflow:hidden}#c i{display:block;height:100%;width:0;background:#dbe2e8}
-p.k{margin:0 0 16px;font-size:14px;color:#aab6c1;overflow-wrap:anywhere}
-.y{margin-top:28px!important;font-size:12.5px!important;text-align:center;text-wrap:balance}
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(inter-tr.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+11E-11F,U+130-131,U+15E-15F}
+*{box-sizing:border-box}html,body{height:100%;margin:0}[hidden]{display:none!important}
+body{background:#10161c;color:#eef2f5;font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#sah{position:fixed;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.4s ease-out}
+#sah.v{opacity:1}
+.yer{position:relative;min-height:100%;display:grid;align-content:center;padding:32px clamp(24px,7vw,120px)}
+main{width:100%;max-width:372px;padding:34px 32px 26px;border-radius:28px;background:#18212a;transition:background-color 1s}
+body.cam main{background:none}
+.mk{display:flex;align-items:center;gap:18px;margin:0 0 30px}
+.mk img{height:38px;width:auto;display:block}
+.mk h1{margin:0;padding-left:18px;border-left:1px solid rgba(255,255,255,.28);font-size:21px;line-height:38px;font-weight:600;letter-spacing:-.012em;white-space:nowrap}
+label{display:block;font-size:14px;font-weight:500;margin:0 0 7px;color:#dfe6eb}
+.a{position:relative;margin-bottom:16px}
+input{width:100%;height:52px;padding:0 16px;border:0;border-radius:14px;background:rgba(6,11,16,.42);box-shadow:inset 0 1px 3px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.2);color:#fff;font:inherit;transition:box-shadow .15s ease,background-color .15s ease}
+input:hover{background:rgba(6,11,16,.52)}
+input:-webkit-autofill{-webkit-text-fill-color:#fff;transition:background-color 99999s}
+input[type=password],input.s{padding-right:86px}
+input:focus{outline:none;background:rgba(6,11,16,.58);box-shadow:inset 0 0 0 1.5px #fff}
+button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.g{position:absolute;right:6px;bottom:6px;height:40px;padding:0 12px;border:0;border-radius:10px;background:none;color:#dfe6eb;font:inherit;font-size:14px;cursor:pointer}
+.b{width:100%;height:52px;margin-top:4px;border:0;border-radius:14px;background:#c4141e;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 18px rgba(0,0,0,.24);color:#fff;font:inherit;font-weight:600;cursor:pointer;transition:background-color .15s ease,transform .12s ease-out}
+.b:active{transform:scale(.985)}.b:disabled{background:rgba(90,104,117,.7);cursor:default;transform:none}
+.d{display:block;margin:12px auto 0;padding:10px;border:0;background:none;color:#e6ecf0;font:inherit;font-size:14px;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:4px;cursor:pointer}
+@media(hover:hover){.g:hover{color:#fff;background:rgba(255,255,255,.09)}.b:hover:not(:disabled){background:#d81f2a}.d:hover{color:#fff;text-decoration-color:#fff}}
+#m{font-size:14px;text-align:center;text-wrap:pretty}#m:not(:empty){margin:14px 0 0}#m.h{color:#ffc2bd}
+#c{height:3px;border-radius:2px;background:rgba(255,255,255,.18);margin-top:14px;overflow:hidden}#c i{display:block;height:100%;width:0;background:#fff}
+p.k{margin:0 0 18px;font-size:14px;color:#dfe6eb;overflow-wrap:anywhere}
+.y{margin:20px 0 0!important;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px!important;line-height:1.5;color:#c9d3da!important;text-wrap:pretty}
+.t{position:fixed;right:18px;bottom:12px;margin:0;font-size:12px;color:#fff;text-shadow:0 0 6px rgba(0,0,0,.75),0 1px 2px rgba(0,0,0,.7)}
+@media(max-width:759px){.yer{align-content:end;justify-items:center;padding:42vh 14px max(14px,env(safe-area-inset-bottom))}main{max-width:430px;padding:22px 20px 18px}
+.mk{margin-bottom:18px}.mk img{height:32px}.mk h1{font-size:19px;line-height:32px}.a{margin-bottom:12px}.d{margin-top:6px}.y{margin-top:10px!important;padding-top:12px}.t{display:none}}
+@media(min-width:760px) and (max-height:640px){.yer{padding-block:16px}main{padding-block:22px 18px}.mk{margin-bottom:18px}}
+@media(prefers-reduced-motion:reduce){#sah,main,input,.b{transition:none}}
+@media(prefers-reduced-transparency:reduce){body.cam main{background:#18212a}}
 </style>
 </head>
 <body>
+<canvas id="sah" aria-hidden="true"></canvas>
+<div class="yer">
 <main>
+<div class="mk"><img src="akyapi.png" alt="Akyapı"><h1>Vera Kartal</h1></div>
 <form id="f" hidden novalidate>
   <p class="k" id="k" hidden></p>
   <div class="a" id="ea" hidden><label for="e">E-posta</label><input id="e" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="200"></div>
@@ -41,6 +63,8 @@ p.k{margin:0 0 16px;font-size:14px;color:#aab6c1;overflow-wrap:anywhere}
 <p class="k y">Güvenlik için giriş saati, kalma süresi, IP adresi ve cihaz türü kaydedilir.</p>
 <noscript>Bu sayfa için JavaScript açık olmalı.</noscript>
 </main>
+</div>
+<p class="t">© 2026 Tuluyhan Mustafa Çalışkan</p>
 <script>
 (()=>{'use strict';
 const API='https://fuhbqlpedokjxasthxna.supabase.co/functions/v1/vera/',ANAHTAR='vk_oturum',KASA='vera-uygulama';
@@ -52,7 +76,13 @@ const YAZI={sifre:'Şifre yanlış. Şifreniz yoksa bu uygulamayı görme yetkin
 function de(t,h){$('m').textContent=t||'';$('m').className=h?'h':''}
 async function cagir(yol,veri){let r;try{r=await fetch(API+yol,{method:'POST',headers:{'content-type':'application/json','x-oturum':oku()||''},body:JSON.stringify(veri||{}),credentials:'omit',cache:'no-store'})}catch(e){throw{tip:'ag'}}
  if(!r.ok){let t='ag';try{t=(await r.json()).hata}catch(e){}throw{tip:t,kod:r.status}}return r}
-function goster(k){kip=k;const ku=k==='kur';$('f').hidden=false;$('ea').hidden=k!=='eposta';$('ta').hidden=!ku;$('d').hidden=ku;$('k').hidden=!ku;
+// arka plan: yalnız giriş formu açılınca yüklenir, olmazsa düz zemin kalır
+let sahne=null,sahneI=null;
+const betik=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.append(s)});
+function sahneAc(){if(sahneI)return;sahneI=(async()=>{try{if(navigator.connection&&navigator.connection.saveData)return;await betik('three.min.js');await betik('sahne.js?v=5b6a2b9b');const s=await window.VeraSahne($('sah'),document.querySelector('main'));if(sahneI==='kapali'){s.kapat();return}
+ sahne=s;$('sah').classList.add('v');document.body.classList.add('cam')}catch(e){}})()}
+function sahneKapat(){sahneI='kapali';if(sahne){try{sahne.kapat()}catch(e){}sahne=null}}
+function goster(k){sahneAc();kip=k;const ku=k==='kur';$('f').hidden=false;$('ea').hidden=k!=='eposta';$('ta').hidden=!ku;$('d').hidden=ku;$('k').hidden=!ku;
  $('d').textContent=k==='eposta'?'Yalnız şifre ile giriş':'E-posta ile giriş';$('b').textContent=ku?'Şifreyi kaydet':'Giriş';$('sl').textContent=ku?'Yeni şifre (en az 10 karakter)':'Şifre';$('s').autocomplete=ku?'new-password':'current-password';$('c').hidden=true;
  (k==='eposta'?$('e'):$('s')).focus()}
 async function indir(s){
@@ -65,7 +95,7 @@ async function ac(){
  try{const b=await(await cagir('ben')).json();if(!b.surum)throw{tip:'hazirlik'};
   window.__veri=await(await cagir('veri')).json();
   const t=await new Response((await indir(b.surum)).stream().pipeThrough(new DecompressionStream('gzip'))).text();
-  document.open();document.write(t);document.close()
+  sahneKapat();document.open();document.write(t);document.close()
  }catch(e){if(e&&e.kod===401){yaz(null);try{await caches.delete(KASA)}catch(_){}de('');goster('sifre')}
   else{de(YAZI[e&&e.tip]||YAZI.ag,true);goster(kip)}}}
 $('g').onclick=()=>{const a=$('s').type==='password';$('s').type=a?'text':'password';$('g').textContent=a?'Gizle':'Göster';$('g').setAttribute('aria-pressed',a)};
