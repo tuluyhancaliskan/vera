@@ -38,7 +38,6 @@ vec3 finSky(vec3 d,float clouds){float h=d.y;vec2 hz=normalize(d.xz+vec2(1e-5)),
   c=mix(c,uHs,pow(az,5.)*(1.-smoothstep(0.,.3,h))*low*.6);
   float vis=smoothstep(-.12,.02,uSun.y);
   c+=uSunC*(pow(sd,8.)*.16+pow(sd,90.)*.35)*vis;
-  c=mix(c,vec3(1.,.95,.82),smoothstep(.99985,.99993,sd)*smoothstep(-.025,.0,uSun.y));
   if(uNight>0.&&h>.02){vec2 sp=vec2(atan(d.x,d.z)*190.,h*260.);vec2 ip=floor(sp);float r=fh(ip);if(r>.985){float k=1.-smoothstep(.1,.42,length(fract(sp)-.5));c+=vec3(.75,.8,.95)*k*uNight*smoothstep(.02,.25,h)*(r-.985)*55.;}}
   if(clouds>0.&&h>0.){vec2 p=d.xz/(h+.16)*1.35;p.x*=.75;
     float n=fbm(p+vec2(2.3,8.1)),n2=fbm(p*2.7+vec2(11.,4.));
@@ -61,6 +60,7 @@ vec3 finSky(vec3 d,float clouds){float h=d.y;vec2 hz=normalize(d.xz+vec2(1e-5)),
     if(dot(d,md)>.99){vec2 m=vec2(dot(d,mr),dot(d,mu))/.0085;float disc=1.-smoothstep(.9,1.02,length(m)),cut=1.-smoothstep(.9,1.02,length(m-vec2(-.46,.30)));
       float k=1.-smoothstep(-.06,.03,uSun.y);c=mix(c,vec3(1.,.93,.76),clamp(disc-cut,0.,1.)*k);c+=vec3(.20,.18,.14)*exp(-length(m)*1.1)*.35*k;}}
   c=mix(c,hor,1.-smoothstep(-.01,.07,h));
+  c=mix(c,vec3(1.18,1.08,.80),max(smoothstep(.9992,.99985,sd)*.5,smoothstep(.99986,.99991,sd))*smoothstep(-.03,.0,uSun.y)*smoothstep(-.004,.004,h));
   c*=1.-.30*smoothstep(.02,.55,-h);
   return c;}`;
 const finSkyMat=new THREE.ShaderMaterial({uniforms:FSK,side:THREE.BackSide,depthWrite:false,fog:false,
@@ -115,8 +115,10 @@ function finCityMat(){const m=new THREE.MeshStandardMaterial({color:0xffffff,rou
   m.customProgramCacheKey=()=>'fincity';return finReg(m)}
 
 const Q=location.hostname==='localhost'?window.__sahneT||{}:{};
-// Kartal'da şu anki gün ve saat (yıl boyu UTC+3)
-function an(){if(Q.saat!==undefined)return{g:Q.gun||365,h:Q.saat};const d=new Date(Date.now()+108e5),y=Date.UTC(d.getUTCFullYear(),0,0);return{g:Math.floor((d-y)/864e5),h:d.getUTCHours()+d.getUTCMinutes()/60}}
+// ışık gün batımı ile akşam arasında gidip gelir (bir gidiş geliş 64 sn); günün gerçek batış saatine göre
+const GUN=(()=>{if(Q.gun)return Q.gun;const d=new Date(Date.now()+108e5);return Math.floor((d-Date.UTC(d.getUTCFullYear(),0,0))/864e5)})(),
+ bul=y=>{let a=13,b=23;for(let i=0;i<40;i++){const m=(a+b)/2;finSun(m,GUN).el>y?a=m:b=m}return a},H0=bul(2.6),H1=bul(-8.5);
+const isikS=t=>{const k=.5-.5*Math.cos(t*Math.PI*2/64);return H0+(H1-H0)*(Q.k!==undefined?Q.k:AZ?.62:k)};
 async function kur(tuval,kart){
  const gl=tuval.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});if(!gl)throw 0;
  const buf=await new Response((await fetch('kule.bin?v=041f0fb5')).body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
@@ -199,16 +201,16 @@ async function kur(tuval,kart){
  const gm=m=>{const o=new THREE.Mesh(new THREE.SphereGeometry(10,40,24),m);o.frustumCulled=false;o.renderOrder=-100;return o};sc.add(gm(finSkyMat));
  const pmr=new THREE.PMREMGenerator(R),es=new THREE.Scene();es.add(gm(finSkyEnv));let env=null;
  let ufuk=null;
- function saat(){const{g,h}=an(),s=finSun(h,g),k=finKey(s.el),gece=1-finSm(-7,3,s.el),ak=1-finSm(-1,9,s.el),gun=finSm(-8,12,s.el);
+ function saat(t,tam){const h=isikS(t),s=finSun(h,GUN),k=finKey(s.el),gece=1-finSm(-7,3,s.el),ak=1-finSm(-1,9,s.el),gun=finSm(-8,12,s.el);
   FSK.uSun.value.copy(s.dir);FSK.uZen.value.copy(k.zen);FSK.uHor.value.copy(k.hor);FSK.uHs.value.copy(k.hs);FSK.uSunC.value.copy(k.sunC);FSK.uClL.value.copy(k.clL);FSK.uClD.value.copy(k.clD);FSK.uNight.value=1-finSm(-12,-4,s.el);FSK.uDay.value=gun;
   const ay=new THREE.Vector3(-.45,.7,.55).normalize(),d=s.el>-3?s.dir.clone():s.el<-6?ay:s.dir.clone().lerp(ay,finCl((-3-s.el)/3)).normalize();if(d.y<.07){d.y=.07;d.normalize()}
   const c=new THREE.Vector3(16,30,-20);sun.target.position.copy(c);sun.position.copy(c).addScaledVector(d,230);sun.color.setRGB(k.sunC.x,k.sunC.y,k.sunC.z).convertSRGBToLinear();sun.intensity=k.sunI*(s.el>-3&&s.el<1?finCl(.2+(s.el+3)/5):1);
   hemi.color.setRGB(k.hemS.x,k.hemS.y,k.hemS.z).convertSRGBToLinear();hemi.groundColor.setRGB(k.hemG.x,k.hemG.y,k.hemG.z).convertSRGBToLinear();{const f=.45*gece;for(const c of[hemi.color,sun.color]){const l=c.r*.3+c.g*.5+c.b*.2;c.lerp(new THREE.Color(l,l,l*1.12),f)}}hemi.intensity=k.hemI*(1-.25*gece);R.toneMappingExposure=k.exp*(1+.28*gun);
-  // gece ilerledikçe daha az daire ışığı yanar
-  GU.uLit.value=ak*(h<6?.22:h>=23?.45:.72);GU.uRk.value=.05+.24*gun;U.uUp.value=.9*ak;FNB.uNB.value=.34*ak*(h>23||h<6?.6:1);
+  // hava karardıkça daire ışıkları tek tek yanar
+  GU.uLit.value=.16+.62*finSm(3.4,-5,s.el);GU.uRk.value=.05+.24*gun;U.uUp.value=.9*ak;FNB.uNB.value=.34*finSm(4,-4,s.el);
   pm.opacity=.9*ak;pool.visible=ak>.02;hm.opacity=.95*ak;hal.visible=ak>.05;bea.visible=ak>.2;
-  const y=pmr.fromScene(es,0,.1,100);if(env)env.dispose();env=y;sc.environment=y.texture;mats.forEach(m=>m.envMapIntensity=k.env*(.95-.5*gece));ufuk=k;R.shadowMap.needsUpdate=true;
-  document.documentElement.style.setProperty('--gun',gun.toFixed(2));kur.gun=gun}
+  ufuk=k;kur.gun=gun;if(!tam)return;
+  if(tam&1){const y=pmr.fromScene(es,0,.1,100);if(env)env.dispose();env=y;sc.environment=y.texture;mats.forEach(m=>m.envMapIntensity=k.env*(.95-.5*gece))}if(tam&2)R.shadowMap.needsUpdate=true}
  // ---- cam kart: sahnenin kendisini kıran mercek
  const rt=new THREE.WebGLMultisampleRenderTarget(4,4,{minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,generateMipmaps:true});rt.texture.encoding=THREE.sRGBEncoding;rt.samples=4;
  const KU={t:{value:rt.texture},uR:{value:new THREE.Vector2()},uK:{value:new THREE.Vector4()},uS:{value:1},uI:{value:new THREE.Vector2(.6,.8)},uIc:{value:new THREE.Vector3(1,1,1)},uD:{value:1},uA:{value:0}};
@@ -232,7 +234,7 @@ async function kur(tuval,kart){
      c=mix(c,q,ic*uA);}}
    gl_FragColor=vec4(c,1.);}`})));
  // ---- kamera ve döngü
- let az0=-.62,W=0,Hh=0,pr=1,bitti=false,raf=0,t0=performance.now(),tk=0,sonS=0,ort=0,say=0,onc=0,acik=Q.s||0;const sn=Math.min(devicePixelRatio||1,MOB?1.5:1.75);pr=sn;
+ let tam_=2,az0=-.62,W=0,Hh=0,pr=1,bitti=false,raf=0,t0=performance.now(),tk=0,sonS=0,ort=0,say=0,onc=0,acik=Q.s||0;const sn=Math.min(devicePixelRatio||1,MOB?1.5:1.75);pr=sn;
  const boy=()=>{W=tuval.clientWidth||innerWidth;Hh=tuval.clientHeight||innerHeight;R.setPixelRatio(1);R.setSize(Math.round(W*pr),Math.round(Hh*pr),false);rt.setSize(Math.round(W*pr),Math.round(Hh*pr));KU.uR.value.set(Math.round(W*pr),Math.round(Hh*pr));KU.uS.value=pr};
  function kare(s){const dar=W<760,b=kart.getBoundingClientRect(),ust=dar?18:0,alt=dar?Math.max(b.top-6,Hh*.3):Hh,yuk=alt-ust;
   const az=az0+s*Math.PI*2/130,yk=.5-.5*Math.cos(s*Math.PI*2/90),el=.17-.05*yk;
@@ -244,13 +246,13 @@ async function kur(tuval,kart){
   const l=FSK.uSun.value.clone();if(l.y<-.05)l.set(-.45,.7,.55);cam.updateMatrixWorld();const sag=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,0);KU.uI.value.set(l.dot(sag)*.9,Math.max(.45,l.y+.35)).normalize();const sc3=ufuk.sunC;KU.uIc.value.set(sc3.x,sc3.y,sc3.z);KU.uD.value=kur.gun;
   R.setRenderTarget(rt);R.render(sc,cam);R.setRenderTarget(null);R.render(ks,kc)}
  function dongu(n){if(bitti)return;raf=requestAnimationFrame(dongu);const dt=tk?n-tk:16;tk=n;if(dt<400)acik+=Math.min(dt,50)/1000;
-  if(n-sonS>6e4){sonS=n;saat()}kare(Q.s!==undefined?Q.s:acik);
+  {let tam=0;if(n-sonS>450){sonS=n;tam=tam_^=3}saat(acik,tam)}kare(Q.s!==undefined?Q.s:acik);
   // yavaş cihazda çözünürlük düşer; işe yaramazsa geri alınır, çok yavaşsa görüntü durur
   if(dt<400){ort+=dt;if(++say===45){const o=ort/45;ort=say=0;if(o>42&&pr>.75&&!(onc&&o>onc*.9)){onc=o;pr=Math.max(.75,pr*.75);boy()}else if(o>110)dur();else if(onc&&o>onc*.9&&pr<sn){pr=sn;boy();onc=1e-9}}}}
  const dur=()=>{cancelAnimationFrame(raf);raf=0;kur.durdu=true};
- boy();saat();sonS=performance.now();await(R.compile(sc,cam),0);
- // açılış açısı: gün doğarken ve batarken güneş kulenin sağında kalır
- {const{g,h}=an(),x=finSun(h,g);if(x.el>-9&&x.el<9)az0=Math.atan2(-x.dir.x,-x.dir.z)+.30}
+ boy();saat(acik,3);sonS=performance.now();await(R.compile(sc,cam),0);
+ // açılışta batan güneş kulenin sağında kalır
+ {const x=finSun(H0,GUN);az0=Math.atan2(-x.dir.x,-x.dir.z)+.30}
  kare(Q.s||0);kare(Q.s||0);
  const yb=()=>{boy();if(!raf){kare(acik);kare(acik)}};addEventListener('resize',yb);const go=new ResizeObserver(()=>{if(!raf&&!bitti)kare(acik)});go.observe(kart);
  if(!AZ&&!Q.dur)raf=requestAnimationFrame(dongu);
